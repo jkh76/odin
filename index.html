@@ -145,6 +145,11 @@ button.card{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.me.turn::before,.opp.turn::before{animation:none;background:var(--ember)}}
 .me .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .me .top b{font-weight:600}
+/* 제목·점수 줄: 덩어리 단위로만 줄바꿈되게, 정렬 버튼은 한 줄로 */
+.me .top .ttl{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;min-width:0}
+.me .top .info{color:var(--mist);font-size:13.5px;font-variant-numeric:tabular-nums}
+.me .top .nw{white-space:nowrap}
+.me .top .btn{white-space:nowrap;flex:none}
 /* 손패 부채꼴: --fo는 가운데로부터의 거리, --sp/--deg/--cv는 JS가 폭에 맞춰 계산 */
 .hand{display:flex;flex-wrap:nowrap;justify-content:center;padding:28px 4px 16px}
 .hand .card{margin-left:calc(var(--sp,40px) - 50px);transform-origin:50% 130%;
@@ -624,7 +629,7 @@ function renderGame(){
    +'<div class="col-l"><div class="opps">'+G.players.map((p,i)=>i?oppHTML(p,i):'').join('')+'</div>'
    +'<div class="table">'+tableHTML()+'</div></div>'
    +'<div class="col-r"><div class="status" role="status">'+esc(status)+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'
-   +'<section class="me'+(myTurn||G.phase==='pick'?' turn':'')+'"><div class="top"><span><b>내 손패</b>'+leadBadge(0)+' '+me.hand.length+'장 · '+neg(me.score)+'점 (-'+G.opts.target+'점에 끝)</span>'
+   +'<section class="me'+(myTurn||G.phase==='pick'?' turn':'')+'"><div class="top"><span class="ttl"><span class="nw"><b>내 손패</b>'+leadBadge(0)+'</span><span class="info"><span class="nw">'+me.hand.length+'장 · '+neg(me.score)+'점</span> <span class="nw">(-'+G.opts.target+'점에 끝)</span></span></span>'
    +'<button class="btn small" type="button" data-act="sort">'+(UI.sort==='color'?'숫자순 정렬':'색깔순 정렬')+'</button></div>'
    +'<div class="hand'+(can?' limit':'')+(FX.predeal?' predeal':'')+'">'+hs.map((c,i)=>cardHTML(c,{act:'sel',sel:UI.sel.has(c.id),can:can&&can.has(c.id),style:'--fo:'+(i-mid)})).join('')+'</div>'
    +'<div class="actions"><button class="btn'+(can&&!can.size?' hint':'')+'" type="button" data-act="pass"'+(myTurn&&G.table?'':' disabled')+'>패스</button>'
